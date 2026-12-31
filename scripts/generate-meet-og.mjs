@@ -58,7 +58,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   <text x="80" y="182" font-family="${sans}" font-size="15" font-weight="700" fill="${GOLD}" letter-spacing="4.5">MEET CLOUDTECH  ·  BY JOHN ADELEKE</text>
   <text x="78" y="252" font-family="${serif}" font-size="56" fill="#FFFFFF">Building Technology.</text>
   <text x="78" y="316" font-family="${serif}" font-size="56" fill="#FFFFFF">Creating Opportunities.</text>
-  <text x="78" y="380" font-family="${serif}" font-size="56" font-style="italic" fill="${GOLD}">Shaping Africa's Future.</text>
+  <text x="78" y="380" font-family="${serif}" font-size="56" font-style="italic" fill="${GOLD}">Shaping the Future.</text>
   <text x="80" y="432" font-family="${serif}" font-size="23" fill="#FFFFFF" fill-opacity="0.8">An introduction to CloudTech Analytics and the</text>
   <text x="80" y="462" font-family="${serif}" font-size="23" fill="#FFFFFF" fill-opacity="0.8">people, products and ideas behind it.</text>
 

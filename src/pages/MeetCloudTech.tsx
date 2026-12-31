@@ -14,7 +14,7 @@ import { CounselChapter, PRESELECT_INTEREST_EVENT } from "@/sections/meet/Counse
 
 const PATH = "/meet-cloudtech";
 const PAGE_URL = `${SITE.url}${PATH}`;
-const TITLE = "Building Technology. Creating Opportunities. Shaping Africa's Future. | Meet CloudTech";
+const TITLE = "Building Technology. Creating Opportunities. Shaping the Future. | Meet CloudTech";
 const DESCRIPTION =
   "An introduction to CloudTech Analytics and the people, products and ideas behind it, by founder John Adeleke: The Counsel, The Manifest, CloudTech Academy, and an invitation to an introductory Zoom conversation.";
 const SHARE_TEXT = "Meet CloudTech: founder John Adeleke on CloudTech Analytics, The Counsel, The Manifest and CloudTech Academy.";
@@ -485,7 +485,7 @@ export default function MeetCloudTech() {
   useSeo({
     title: TITLE,
     description: DESCRIPTION,
-    image: "/meet-cloudtech-og.jpg?v=3",
+    image: "/meet-cloudtech-og.jpg?v=4",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -495,7 +495,7 @@ export default function MeetCloudTech() {
         description: DESCRIPTION,
         about: { "@id": `${SITE.url}/#organization` },
         mainEntity: { "@id": `${SITE.url}/about#founder` },
-        primaryImageOfPage: `${SITE.url}/meet-cloudtech-og.jpg?v=3`,
+        primaryImageOfPage: `${SITE.url}/meet-cloudtech-og.jpg?v=4`,
       },
       founderJsonLd(),
       breadcrumbs([["Home", "/"], ["About", "/about"], ["Meet CloudTech", PATH]]),
@@ -529,7 +529,7 @@ export default function MeetCloudTech() {
               </p>
               <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.8rem] lg:text-[4.4rem]">
                 Building Technology. <span className="block">Creating Opportunities.</span>{" "}
-                <span className="block italic text-gold">Shaping Africa's Future.</span>
+                <span className="block italic text-gold">Shaping the Future.</span>
               </h1>
               <p className="mt-7 max-w-xl text-[1.125rem] leading-relaxed text-white/75 sm:text-[1.25rem]">
                 An introduction to CloudTech Analytics and the people, products and ideas behind it.
@@ -661,8 +661,8 @@ export default function MeetCloudTech() {
             </p>
             <p>That foundation has grown into building software, automation and technology around the operational problems businesses face every day.</p>
             <p className="text-ink">
-              Today, CloudTech is a technology company, product studio, training provider and consulting partner. We are based in Lagos, Nigeria, and we
-              build for organisations in Africa and around the world.
+              Today, CloudTech is a technology company, product studio, training provider and consulting partner. We are headquartered in Lagos, Nigeria, and we
+              build for organisations around the world.
             </p>
           </Reveal>
         </div>
@@ -729,17 +729,17 @@ export default function MeetCloudTech() {
       {/* ---------- 06 Vision ---------- */}
       <Chapter n={6} id="vision" label="Our vision" tone="navy" className="relative overflow-hidden">
         <Headline id="vision" light>
-          Built in Africa, for the world, and the <span className="italic text-gold">professionals</span> to build it.
+          Technology for the world, and the <span className="italic text-gold">professionals</span> to build it.
         </Headline>
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <Reveal className="space-y-5 text-[1.125rem] leading-relaxed text-white/75 lg:col-span-6">
             <p>
               CloudTech's aim is to build technology that fits the way businesses and institutions actually work: their processes, their data and their
-              operational realities. We started in Lagos and know African markets first-hand, and we build our products for organisations anywhere: The
+              operational realities. We started in Lagos, and we build our products for organisations anywhere in the world: The
               Counsel is open to law firms in any country, with regional pricing and support for each region's data and trust-account rules.
             </p>
             <p>
-              Alongside that, we want to develop the professionals who can use, build and improve that technology, in Africa and beyond, so that skills
+              Alongside that, we want to develop the professionals who can use, build and improve that technology, wherever they are, so that skills
               and solutions grow together.
             </p>
           </Reveal>
