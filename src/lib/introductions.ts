@@ -22,15 +22,26 @@ export const INTEREST_OPTIONS = [
   "Working with the CloudTech team",
 ] as const;
 
-/** Countries suggested in the form; anyone can type another. */
-export const AFRICAN_COUNTRIES = [
+const AFRICA = [
   "Nigeria", "Ghana", "Kenya", "South Africa", "Egypt", "Rwanda", "Uganda", "Tanzania", "Ethiopia", "Côte d'Ivoire",
   "Senegal", "Cameroon", "Morocco", "Zambia", "Zimbabwe", "Botswana", "Namibia", "Sierra Leone", "Liberia", "The Gambia",
   "Benin", "Togo", "Malawi", "Mozambique", "Angola", "Tunisia", "Algeria", "Mauritius", "Burkina Faso", "Mali",
   "Niger", "Chad", "Sudan", "South Sudan", "Somalia", "DR Congo", "Republic of the Congo", "Gabon", "Lesotho", "Eswatini",
   "Madagascar", "Burundi", "Djibouti", "Eritrea", "Guinea", "Guinea-Bissau", "Cabo Verde", "Equatorial Guinea", "Libya",
   "Mauritania", "Central African Republic", "São Tomé and Príncipe", "Seychelles", "Comoros",
-].sort((a, b) => a.localeCompare(b));
+];
+
+const REST_OF_WORLD = [
+  "United Kingdom", "Ireland", "United States", "Canada", "Mexico", "Brazil", "Argentina", "Chile", "Colombia", "Jamaica",
+  "Trinidad and Tobago", "Germany", "France", "Netherlands", "Belgium", "Spain", "Portugal", "Italy", "Switzerland",
+  "Sweden", "Norway", "Denmark", "Finland", "Poland", "Austria", "Greece", "Turkey", "United Arab Emirates", "Saudi Arabia",
+  "Qatar", "Kuwait", "Bahrain", "Oman", "Israel", "Jordan", "Lebanon", "India", "Pakistan", "Bangladesh", "Sri Lanka",
+  "China", "Hong Kong", "Japan", "South Korea", "Singapore", "Malaysia", "Indonesia", "Philippines", "Vietnam",
+  "Thailand", "Australia", "New Zealand",
+];
+
+/** Countries suggested in the form, from anywhere in the world; anyone can type another. */
+export const COUNTRIES = [...AFRICA, ...REST_OF_WORLD].sort((a, b) => a.localeCompare(b));
 
 export class SubmitError extends Error {
   /** True when the message comes from the server's own checks and can be shown as is. */

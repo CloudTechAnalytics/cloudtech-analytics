@@ -632,9 +632,9 @@ export function CounselChapter() {
                     back into the work.
                   </p>
                   <p className="text-white">
-                    We are investing in legal technology because practice management is still too often manual for firms in Nigeria and across Africa.
-                    Our aim is a workspace built and priced for those firms that stands alongside the best tools anywhere, and serves law firms and
-                    lawyers everywhere.
+                    We are investing in legal technology because practice management is still too often manual, in Nigeria, across Africa and in many
+                    firms worldwide. The Counsel is built for law firms and lawyers everywhere, priced per firm in each region, and made to stand
+                    alongside the best tools anywhere.
                   </p>
                 </div>
               </div>

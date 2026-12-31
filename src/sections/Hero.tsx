@@ -45,6 +45,9 @@ export function Hero() {
           <Reveal delay={220}>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <ButtonLink to="/products">Explore our products</ButtonLink>
+              <ButtonLink to="/meet-cloudtech" variant="secondary" arrow={false}>
+                Meet CloudTech
+              </ButtonLink>
               <ButtonLink to="/contact" variant="secondary" arrow={false}>
                 Work with CloudTech
               </ButtonLink>

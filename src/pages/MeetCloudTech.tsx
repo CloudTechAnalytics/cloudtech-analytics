@@ -6,7 +6,7 @@ import { breadcrumbs, founderJsonLd } from "@/lib/schema";
 import { SITE, mailto, whatsapp } from "@/lib/site";
 import { FOUNDER } from "@/lib/team";
 import { PRINCIPLES, PRODUCTS, SERVICES, VALUES } from "@/lib/content";
-import { AFRICAN_COUNTRIES, INTEREST_OPTIONS, SubmitError, submitIntroduction } from "@/lib/introductions";
+import { COUNTRIES, INTEREST_OPTIONS, SubmitError, submitIntroduction } from "@/lib/introductions";
 import { Reveal } from "@/components/Reveal";
 import { ManifestPreview } from "@/components/ProductPreview";
 import { Chapter, ExternalLink, Headline } from "@/sections/meet/parts";
@@ -375,7 +375,7 @@ function InterestForm() {
           <Label htmlFor={`${uid}-country`}>Country</Label>
           <input type="text" autoComplete="country-name" list={`${uid}-countries`} value={f.country} onChange={set("country")} maxLength={80} className={`${inputCls} ${border("country")}`} {...a("country")} />
           <datalist id={`${uid}-countries`}>
-            {AFRICAN_COUNTRIES.map((c) => (
+            {COUNTRIES.map((c) => (
               <option key={c} value={c} />
             ))}
           </datalist>
@@ -658,7 +658,10 @@ export default function MeetCloudTech() {
               CloudTech Analytics began with a foundation in data and analytics, helping organisations understand their information and make better decisions.
             </p>
             <p>That foundation has grown into building software, automation and technology around the operational problems businesses face every day.</p>
-            <p className="text-ink">Today, CloudTech is a technology company, product studio, training provider and consulting partner, based in Lagos, Nigeria.</p>
+            <p className="text-ink">
+              Today, CloudTech is a technology company, product studio, training provider and consulting partner. We are based in Lagos, Nigeria, and we
+              build for organisations in Africa and around the world.
+            </p>
           </Reveal>
         </div>
         <div className="mt-14 grid border-t border-ink/80 md:grid-cols-3 md:gap-x-10">
@@ -724,17 +727,18 @@ export default function MeetCloudTech() {
       {/* ---------- 06 Vision ---------- */}
       <Chapter n={6} id="vision" label="Our vision" tone="navy" className="relative overflow-hidden">
         <Headline id="vision" light>
-          Practical African technology, and the <span className="italic text-gold">professionals</span> to build it.
+          Built in Africa, for the world, and the <span className="italic text-gold">professionals</span> to build it.
         </Headline>
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <Reveal className="space-y-5 text-[1.125rem] leading-relaxed text-white/75 lg:col-span-6">
             <p>
-              CloudTech's aim is to build technology that fits the way African businesses and institutions actually work: their processes, their data and
-              their operational realities, rather than software designed for somewhere else.
+              CloudTech's aim is to build technology that fits the way businesses and institutions actually work: their processes, their data and their
+              operational realities. We started in Lagos and know African markets first-hand, and we build our products for organisations anywhere: The
+              Counsel is open to law firms in any country, with regional pricing and support for each region's data and trust-account rules.
             </p>
             <p>
-              Alongside that, we want to develop the professionals who can use, build and improve that technology, so that skills and solutions grow
-              together.
+              Alongside that, we want to develop the professionals who can use, build and improve that technology, in Africa and beyond, so that skills
+              and solutions grow together.
             </p>
           </Reveal>
           <Reveal delay={100} className="lg:col-span-5 lg:col-start-8">
