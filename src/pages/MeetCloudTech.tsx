@@ -505,22 +505,41 @@ export default function MeetCloudTech() {
   return (
     <article>
       {/* ---------- Cover ---------- */}
-      <header className="relative overflow-hidden bg-navy text-white">
+      <header className="relative isolate overflow-hidden bg-navy text-white">
+        {/* A team at work (the homepage's photo), washed into the navy so the headline stays the focus. */}
+        <img
+          src="/images/hero-team.webp"
+          srcSet="/images/hero-team-1000.webp 1000w, /images/hero-team.webp 2000w"
+          sizes="100vw"
+          alt=""
+          width={2000}
+          height={1333}
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[center_35%] opacity-[0.14] mix-blend-luminosity grayscale"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,var(--color-navy)_25%,rgba(7,27,51,0.75)_60%,rgba(7,27,51,0.9)_100%)]" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(198,161,91,0.22),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(12,39,71,0.9),transparent_60%)]" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gold" />
         <div className="container-page relative grid gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-28 lg:pt-24">
           <div className="lg:col-span-7">
             <Reveal>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] font-semibold uppercase tracking-[0.24em] text-gold">
-                <span>A CloudTech feature</span>
+                <span>Meet CloudTech</span>
                 <span aria-hidden className="h-px w-8 bg-gold/60" />
-                <span className="text-white/60">Lagos, Nigeria</span>
+                <span className="text-white/60">A CloudTech feature<span className="hidden sm:inline"> · Lagos, Nigeria</span></span>
               </p>
-              <h1 className="mt-6 font-serif text-[3.1rem] leading-[0.98] tracking-[-0.025em] sm:text-[4.6rem] lg:text-[5.6rem]">
-                Meet <span className="italic text-gold">CloudTech.</span>
+              <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.8rem] lg:text-[4.4rem]">
+                Building Technology. <span className="block">Creating Opportunities.</span>{" "}
+                <span className="block italic text-gold">Shaping Africa's Future.</span>
               </h1>
               <p className="mt-7 max-w-xl text-[1.125rem] leading-relaxed text-white/75 sm:text-[1.25rem]">
-                The founder, the companies and the work behind CloudTech Analytics, and an invitation to a conversation about what we could build together.
+                An introduction to CloudTech Analytics and the people, products and ideas behind it.
+              </p>
+              <p className="mt-7 flex items-center gap-3 border-t border-white/15 pt-5 text-[0.875rem]">
+                <span className="text-white/55">By</span>
+                <span>
+                  <span className="block font-semibold text-white">{FOUNDER.name}</span>
+                  <span className="block text-white/60">Founder, CloudTech Analytics</span>
+                </span>
               </p>
             </Reveal>
             <Reveal delay={120}>
@@ -553,9 +572,8 @@ export default function MeetCloudTech() {
                   className="relative aspect-394/608 w-full rounded-2xl object-cover shadow-[0_50px_80px_-40px_rgba(0,0,0,0.8)]"
                 />
               </picture>
-              <figcaption className="relative mt-7 border-l-2 border-gold pl-4">
-                <span className="block font-serif text-[1.35rem]">{FOUNDER.name}</span>
-                <span className="text-[0.875rem] text-white/60">{FOUNDER.role}, CloudTech Analytics</span>
+              <figcaption className="relative mt-7 border-l-2 border-gold pl-4 text-[0.8125rem] italic text-white/60">
+                Pictured: {FOUNDER.name}, founder of CloudTech Analytics.
               </figcaption>
             </figure>
           </Reveal>

@@ -4,19 +4,11 @@ import {
   ArrowRight,
   BarChart3,
   Briefcase,
-  CalendarClock,
   Check,
-  FileLock2,
   FolderOpen,
   Gavel,
-  KeyRound,
-  Landmark,
-  ListChecks,
-  Lock,
   Receipt,
-  ScrollText,
   ShieldCheck,
-  Sparkles,
   Users,
   Video,
   Wallet,
@@ -36,7 +28,7 @@ export const COUNSEL_INTEREST = "The Counsel (legal software)";
 /** Asks the Zoom form further down the page to tick an interest. */
 export const PRESELECT_INTEREST_EVENT = "meet:preselect-interest";
 
-type Shot = "dashboard" | "matters" | "hearings" | "billing" | "documents" | "reports";
+type Shot = "dashboard" | "matters" | "hearings" | "billing" | "documents" | "reports" | "billing-detail" | "reports-detail" | "ai";
 
 /** A real screen from The Counsel in a browser frame, like the product's own site shows them. */
 function Screenshot({ name, path, alt, priority = false, className = "" }: { name: Shot; path: string; alt: string; priority?: boolean; className?: string }) {
@@ -155,44 +147,99 @@ const AREAS: Area[] = [
 
 type Plan = "Every plan" | "Professional and above" | "Business and Enterprise";
 
-const BEYOND: { icon: typeof Briefcase; title: string; body: string; plan: Plan; extra?: { text: string; plan: Plan } }[] = [
+type Capability = { n: string; title: string; body: string; value: string; who: string[]; plan?: Plan; extra?: { text: string; plan: Plan } };
+
+type Story = { id: string; kicker: string; title: string; shot: { name: Shot; path: string; alt: string; caption: string }; items: [Capability, Capability] };
+
+/** Beyond case management: the six capabilities as three illustrated stories, each about what it changes for the firm. */
+const STORIES: Story[] = [
   {
-    icon: CalendarClock,
-    title: "Time tracking and billing",
-    body: "Time is logged on the matter as the work happens, and unbilled time and expenses sweep into a numbered draft invoice in seconds.",
-    plan: "Every plan",
+    id: "counsel-income",
+    kicker: "I. From hours worked to money collected",
+    title: "Every hour finds its way to an invoice.",
+    shot: {
+      name: "billing-detail",
+      path: "billing",
+      alt: "The Counsel billing screen: time entries logged against matters by lawyer, with Generate invoice, Log payment, Log expense and Log time actions (sample data)",
+      caption: "Billing: invoices, payments, trust, expenses and time entries in one place.",
+    },
+    items: [
+      {
+        n: "01",
+        title: "Time tracking and legal billing",
+        body: "Lawyers log time against the matter as the work happens, billable or not, instead of reconstructing the week from memory. When it is time to bill, unbilled time and expenses for a matter, or for a client across all their matters, sweep into a numbered draft invoice in seconds.",
+        value: "Hours that used to slip through the cracks are captured and billed.",
+        who: ["Associates", "Finance"],
+        plan: "Every plan",
+      },
+      {
+        n: "02",
+        title: "Invoice generation and payment management",
+        body: "Invoices are built from work already recorded, so they match what was done. Payments are recorded as they land, the invoice updates as it is partly or fully paid, and anything past its due date is flagged.",
+        value: "Faster billing, fewer queries from clients, and collections that don't rely on someone remembering to check.",
+        who: ["Finance", "Managing partners"],
+        plan: "Every plan",
+      },
+    ],
   },
   {
-    icon: Receipt,
-    title: "Invoices and payment records",
-    body: "Payments are recorded against invoices as they land, status updates when part or fully paid, and overdue invoices are flagged.",
-    plan: "Every plan",
+    id: "counsel-money",
+    kicker: "II. Client money, and the numbers behind the firm",
+    title: "Know whose money you hold, and how the practice is performing.",
+    shot: {
+      name: "reports-detail",
+      path: "reports",
+      alt: "The Counsel reports screen: revenue invoiced, collected, outstanding invoices, active matters and billable hours, with PDF and Excel export (sample data)",
+      caption: "Reports: revenue, collections and productivity, filtered and exportable.",
+    },
+    items: [
+      {
+        n: "03",
+        title: "Expense management and trust accounting",
+        body: "Disbursements and expenses are recorded beside time, so nothing billable is missed. Client money gets a ledger for every client; a payment that would overdraw one is refused, earned fees move from trust to the client's invoice in one step, and three-way reconciliation checks the bank, the trust register and every client ledger. Only partners and finance can move trust money.",
+        value: "The firm can show at any moment whose money it holds, with the records trust rules expect.",
+        who: ["Finance", "Managing partners"],
+        plan: "Every plan",
+        extra: { text: "Payroll, payslips, fund requests and expense retirement with two-person approvals", plan: "Business and Enterprise" },
+      },
+      {
+        n: "04",
+        title: "Financial reports and practice performance",
+        body: "Revenue, collections and collection rate, outstanding invoices, work in progress and billable hours by lawyer, filtered by period, lawyer, client or practice area, and exported to PDF or Excel. Partners and finance see the firm's figures; everyone else sees their own hours and unbilled work.",
+        value: "Partner meetings start from live figures, not a spreadsheet stitched together the night before.",
+        who: ["Managing partners", "Finance"],
+      },
+    ],
   },
   {
-    icon: Landmark,
-    title: "Expenses and trust accounting",
-    body: "Expenses beside time; a trust ledger for every client that can't be overdrawn, fees paid from trust, and three-way reconciliation.",
-    plan: "Every plan",
-    extra: { text: "Payroll, payslips, fund requests and expense retirement", plan: "Business and Enterprise" },
-  },
-  {
-    icon: BarChart3,
-    title: "Financial reporting",
-    body: "Revenue, collection rate, work in progress and billable performance per lawyer, exported to Excel and scoped by role.",
-    plan: "Every plan",
-  },
-  {
-    icon: ListChecks,
-    title: "Team coordination",
-    body: "Tasks with owners and deadlines tied to matters, a shared firm calendar, notifications and reminders.",
-    plan: "Every plan",
-    extra: { text: "Team messaging and WhatsApp reminders", plan: "Professional and above" },
-  },
-  {
-    icon: Sparkles,
-    title: "AI-assisted matter work",
-    body: "Matter summaries, chat with a matter, and an assistant that answers from your firm's own records. A drafting aid, not legal advice.",
-    plan: "Professional and above",
+    id: "counsel-security",
+    kicker: "III. Intelligence, and control over who sees what",
+    title: "Answers from the firm's own records, inside walls the firm controls.",
+    shot: {
+      name: "ai",
+      path: "assistant",
+      alt: "The Counsel assistant answering “Which matters need my attention this week?” from the firm's own hearings (sample data)",
+      caption: "The assistant answers from the firm's own matters and hearings.",
+    },
+    items: [
+      {
+        n: "05",
+        title: "AI-assisted legal workflows and matter intelligence",
+        body: "Ask in plain language which matters need attention this week, have a matter summarised before a client call, or chat with a matter's tasks, hearings and notes. Answers come from the firm's own records rather than the internet, and only the records a question needs are sent. It is a drafting and review aid: a lawyer should check it before relying on it.",
+        value: "Less time digging through files to get up to speed on a matter.",
+        who: ["Associates", "Managing partners"],
+        plan: "Professional and above",
+      },
+      {
+        n: "06",
+        title: "User permissions, audit trails and data security",
+        body: "Partners decide who sees what: roles and permissions limit each person to the matters, money and records their job needs. Important actions, including changes and deletions, are kept in an audit log. Each firm's data is isolated by row-level security in the database, encrypted in transit and at rest (AES-256), and nobody at The Counsel can see it without the firm's time-limited permission.",
+        value: "Confidentiality the firm can explain to its clients, and accountability inside the firm.",
+        who: ["Managing partners", "Administrative staff"],
+        plan: "Every plan",
+        extra: { text: "Branches for multi-office firms", plan: "Business and Enterprise" },
+      },
+    ],
   },
 ];
 
@@ -211,13 +258,6 @@ const ROLES = [
   { icon: Users, who: "Associates", body: "Their matters, tasks and hearings, and their own billable hours." },
   { icon: FolderOpen, who: "Administrative staff", body: "Clients, documents, calendar and appointments; HR on Professional and above." },
   { icon: Wallet, who: "Finance teams", body: "Invoices, payments and trust money. Only partners and finance move client funds." },
-];
-
-const SECURITY = [
-  { icon: Lock, title: "Firm-level data isolation", body: "Row-level security in the database refuses any request for another firm's data, tested after every release." },
-  { icon: KeyRound, title: "Role-based access", body: "Roles, permissions and branches limit each person to the records their job needs." },
-  { icon: ScrollText, title: "Audit logs", body: "Who did what and when, including changes and deletions." },
-  { icon: FileLock2, title: "Encrypted storage", body: "TLS in transit; database and documents encrypted at rest with AES-256." },
 ];
 
 /* ------------------------------------------------------------------ pieces */
@@ -404,16 +444,32 @@ export function CounselChapter() {
           </Reveal>
         </div>
 
-        {/* The problem */}
+        {/* Why The Counsel matters: the problem, and why an integrated system answers it */}
         <div className="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <SubHeading
-              kicker="The problem we solve"
-              title="Legal work is detail work."
-              intro="Too many firms still run that detail on spreadsheets, shared drives, email threads and group chats, with administrative work done by hand. Client records are fragmented, matter status lives in someone's head, court dates are passed around in messages, documents exist in several versions, and billing is pieced together at month end. That is how deadlines get missed and billable time goes unbilled."
+              kicker="Why The Counsel matters"
+              title={<span id="counsel-why-matters-title">The gaps between tools are where firms lose.</span>}
             />
+            <Reveal className="mt-5 space-y-4 text-[1.0625rem] leading-[1.75] text-muted">
+              <p>
+                Legal work is detail work, yet most firms run that detail across disconnected tools: matters in one place, the court diary in a group
+                chat, documents on a shared drive, time in a spreadsheet, invoices somewhere else. Each works on its own. The trouble is every hand-off
+                between them: a hearing that never reached the calendar, hours never billed, an invoice that doesn't match the work, a document nobody can
+                find.
+              </p>
+              <p className="text-ink">
+                An integrated system removes those hand-offs. In The Counsel, a matter's hearings, documents, tasks, time, invoices, payments and trust
+                money are one connected record, so a logged hour becomes an invoice, a payment updates the reports, and partners see the same picture as
+                the people doing the work.
+              </p>
+            </Reveal>
           </div>
-          <Reveal delay={80} className="lg:col-span-7">
+          <Reveal delay={80} className="lg:col-span-7 lg:pt-10">
+            <p className="mb-3 grid grid-cols-2 gap-6 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-subtle max-sm:hidden">
+              <span>Disconnected tools</span>
+              <span>One connected record</span>
+            </p>
             <ul className="divide-y divide-line border-y border-ink/80">
               {PROBLEMS.map((p) => (
                 <li key={p.before} className="grid gap-1.5 py-4 sm:grid-cols-2 sm:gap-6">
@@ -441,7 +497,7 @@ export function CounselChapter() {
         </div>
       </section>
 
-      {/* Beyond case management */}
+      {/* Beyond case management: three stories */}
       <section aria-labelledby="counsel-beyond-title" className="relative overflow-hidden bg-navy py-16 text-white sm:py-20">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_90%_0%,rgba(198,161,91,0.16),transparent_50%)]" />
         <div className="container-page relative">
@@ -450,8 +506,8 @@ export function CounselChapter() {
               <SubHeading
                 light
                 kicker="Beyond case management"
-                title={<span id="counsel-beyond-title">From courtroom to collections, and the firm around it.</span>}
-                intro="The Counsel runs the business of the practice too. Each feature shows the plans that include it."
+                title={<span id="counsel-beyond-title">A law firm is also a business.</span>}
+                intro="Case management keeps the legal work on track. What keeps a firm healthy is turning that work into income, holding client money properly, knowing its numbers, and controlling who sees what. This is where The Counsel goes further."
               />
             </div>
             <Reveal className="lg:col-span-5">
@@ -466,26 +522,62 @@ export function CounselChapter() {
             </Reveal>
           </div>
 
-          <div className="-mx-5 mt-10 flex snap-x items-start gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:items-stretch sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-            {BEYOND.map((b, i) => (
-              <Reveal key={b.title} delay={(i % 3) * 60} className="w-[17rem] shrink-0 snap-start rounded-xl border border-white/10 bg-navy-2 p-5 sm:w-auto">
-                <div className="flex items-center gap-3">
-                  <b.icon aria-hidden className="h-5 w-5 shrink-0 text-gold" strokeWidth={1.6} />
-                  <h4 className="font-serif text-[1.15rem] leading-tight">{b.title}</h4>
+          {STORIES.map((story, si) => (
+            <article key={story.id} id={story.id} aria-labelledby={`${story.id}-title`} className="mt-14 border-t border-white/15 pt-10 sm:mt-16">
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+                <div className={`lg:col-span-6 ${si % 2 ? "lg:order-2" : ""}`}>
+                  <Reveal>
+                    <p className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-gold">{story.kicker}</p>
+                    <h4 id={`${story.id}-title`} className="mt-3 font-serif text-[1.7rem] leading-[1.15] sm:text-[2.1rem]">
+                      {story.title}
+                    </h4>
+                  </Reveal>
+                  <div className="mt-7 space-y-8">
+                    {story.items.map((c) => (
+                      <Reveal key={c.n}>
+                        <h5 className="flex items-baseline gap-3 text-[1.0625rem] font-semibold">
+                          <span className="font-serif text-[0.9rem] font-normal text-gold">{c.n}</span>
+                          {c.title}
+                        </h5>
+                        <p className="mt-2 text-[0.95rem] leading-[1.7] text-white/72">{c.body}</p>
+                        <p className="mt-3 border-l-2 border-gold pl-3 font-serif text-[1.05rem] italic leading-snug text-white">{c.value}</p>
+                        <div className="mt-3 flex flex-wrap items-center gap-2 text-[0.75rem] text-white/55">
+                          <span>For</span>
+                          {c.who.map((w) => (
+                            <span key={w} className="rounded-full bg-white/8 px-2.5 py-0.5 text-white/80">
+                              {w}
+                            </span>
+                          ))}
+                          {c.plan && <PlanTag plan={c.plan} tone="navy" />}
+                        </div>
+                        {c.extra && (
+                          <p className="mt-2 flex flex-wrap items-center gap-2 text-[0.8125rem] text-white/65">
+                            Also: {c.extra.text} <PlanTag plan={c.extra.plan} tone="navy" />
+                          </p>
+                        )}
+                      </Reveal>
+                    ))}
+                  </div>
                 </div>
-                <p className="mt-2.5 text-[0.875rem] leading-relaxed text-white/70">{b.body}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <PlanTag plan={b.plan} tone="navy" />
-                </div>
-                {b.extra && (
-                  <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3 text-[0.8125rem] text-white/70">
-                    {b.extra.text}
-                    <PlanTag plan={b.extra.plan} tone="navy" />
-                  </p>
-                )}
-              </Reveal>
-            ))}
-          </div>
+                <Reveal delay={100} className={`lg:col-span-6 lg:self-center ${si % 2 ? "lg:order-1" : ""}`}>
+                  <Screenshot name={story.shot.name} path={story.shot.path} alt={story.shot.alt} />
+                  <p className="mt-3 text-[0.75rem] text-white/50">{story.shot.caption} Sample data from a demo firm.</p>
+                  {story.id === "counsel-security" && (
+                    <p className="mt-6 rounded-xl border border-white/10 bg-navy-2 p-5 text-[0.8125rem] leading-relaxed text-white/70">
+                      <span className="font-semibold text-white">Privacy approach.</span> The firm owns its data: it is processed only to provide the
+                      service, never sold or used for advertising, and exportable to Excel at any time. AI features never train on firm data. Data is hosted
+                      on AWS in the EU; the infrastructure (Supabase and Vercel) is SOC 2 Type II audited, though The Counsel does not yet hold its own SOC 2
+                      report.{" "}
+                      <a href="https://thecounsels.org/security" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
+                        Security details
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
+                </Reveal>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -524,42 +616,6 @@ export function CounselChapter() {
                 ))}
               </ul>
             </Reveal>
-          </div>
-
-          {/* Security and trust */}
-          <div id="counsel-security" className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-4">
-              <SubHeading
-                kicker="Security and trust"
-                title="Client confidences stay confidential."
-                intro="Built so a firm's information stays encrypted, stays inside the firm, and is seen only by the people it chooses."
-              />
-            </div>
-            <div className="lg:col-span-8">
-              <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                {SECURITY.map((s, i) => (
-                  <Reveal as="li" key={s.title} delay={(i % 2) * 60} className="flex gap-3.5">
-                    <s.icon aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-brass-dark" strokeWidth={1.7} />
-                    <span>
-                      <span className="block font-semibold">{s.title}</span>
-                      <span className="mt-0.5 block text-[0.875rem] leading-relaxed text-muted">{s.body}</span>
-                    </span>
-                  </Reveal>
-                ))}
-              </ul>
-              <Reveal className="mt-6 rounded-xl border border-line p-5 text-[0.85rem] leading-relaxed text-muted">
-                <p>
-                  <span className="font-semibold text-ink">Privacy approach.</span> The firm owns its data: it is processed only to provide the service, never
-                  sold or used for advertising, and exportable to Excel at any time. Nobody at The Counsel sees a firm's records without time-limited
-                  permission from the firm, and AI features never train on firm data. Data is hosted on AWS in the EU; the infrastructure (Supabase and
-                  Vercel) is SOC 2 Type II audited, though The Counsel does not yet hold its own SOC 2 report.{" "}
-                  <a href="https://thecounsels.org/security" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-brass/50 underline-offset-4 hover:decoration-brass">
-                    Security details
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </p>
-              </Reveal>
-            </div>
           </div>
 
           {/* Why we built it, and the call to action */}
