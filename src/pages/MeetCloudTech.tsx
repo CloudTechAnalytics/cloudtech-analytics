@@ -14,9 +14,9 @@ import { CounselChapter, PRESELECT_INTEREST_EVENT } from "@/sections/meet/Counse
 
 const PATH = "/meet-cloudtech";
 const PAGE_URL = `${SITE.url}${PATH}`;
-const TITLE = "Meet CloudTech | John Adeleke and the companies of CloudTech Analytics";
+const TITLE = "Building Technology. Creating Opportunities. Shaping Africa's Future. | Meet CloudTech";
 const DESCRIPTION =
-  "Meet founder John Adeleke and CloudTech Analytics: The Counsel, The Manifest and CloudTech Academy. Join an introductory Zoom conversation about working together.";
+  "An introduction to CloudTech Analytics and the people, products and ideas behind it, by founder John Adeleke: The Counsel, The Manifest, CloudTech Academy, and an invitation to an introductory Zoom conversation.";
 const SHARE_TEXT = "Meet CloudTech: founder John Adeleke on CloudTech Analytics, The Counsel, The Manifest and CloudTech Academy.";
 
 const MANIFEST = PRODUCTS.find((p) => p.slug === "manifest")!;
@@ -485,7 +485,7 @@ export default function MeetCloudTech() {
   useSeo({
     title: TITLE,
     description: DESCRIPTION,
-    image: "/meet-cloudtech-og.jpg",
+    image: "/meet-cloudtech-og.jpg?v=2",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -495,7 +495,7 @@ export default function MeetCloudTech() {
         description: DESCRIPTION,
         about: { "@id": `${SITE.url}/#organization` },
         mainEntity: { "@id": `${SITE.url}/about#founder` },
-        primaryImageOfPage: `${SITE.url}/meet-cloudtech-og.jpg`,
+        primaryImageOfPage: `${SITE.url}/meet-cloudtech-og.jpg?v=2`,
       },
       founderJsonLd(),
       breadcrumbs([["Home", "/"], ["About", "/about"], ["Meet CloudTech", PATH]]),

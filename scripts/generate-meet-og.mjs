@@ -45,14 +45,16 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   <text x="140" y="98" font-family="${serif}" font-size="27" font-weight="700" fill="#FFFFFF">CloudTech</text>
   <text x="141" y="117" font-family="${sans}" font-size="10" font-weight="700" fill="${GOLD}" letter-spacing="4">ANALYTICS</text>
 
-  <text x="80" y="212" font-family="${sans}" font-size="17" font-weight="700" fill="${GOLD}" letter-spacing="5">A CLOUDTECH FEATURE</text>
-  <text x="78" y="300" font-family="${serif}" font-size="84" fill="#FFFFFF">Meet <tspan font-style="italic" fill="${GOLD}">CloudTech.</tspan></text>
-  <text x="80" y="360" font-family="${serif}" font-size="30" fill="#FFFFFF" fill-opacity="0.82">The founder, the companies, and an</text>
-  <text x="80" y="400" font-family="${serif}" font-size="30" fill="#FFFFFF" fill-opacity="0.82">invitation to a conversation.</text>
+  <text x="80" y="182" font-family="${sans}" font-size="15" font-weight="700" fill="${GOLD}" letter-spacing="4.5">MEET CLOUDTECH  ·  BY JOHN ADELEKE</text>
+  <text x="78" y="252" font-family="${serif}" font-size="56" fill="#FFFFFF">Building Technology.</text>
+  <text x="78" y="316" font-family="${serif}" font-size="56" fill="#FFFFFF">Creating Opportunities.</text>
+  <text x="78" y="380" font-family="${serif}" font-size="56" font-style="italic" fill="${GOLD}">Shaping Africa's Future.</text>
+  <text x="80" y="432" font-family="${serif}" font-size="23" fill="#FFFFFF" fill-opacity="0.8">An introduction to CloudTech Analytics and the</text>
+  <text x="80" y="462" font-family="${serif}" font-size="23" fill="#FFFFFF" fill-opacity="0.8">people, products and ideas behind it.</text>
 
-  <line x1="80" y1="452" x2="150" y2="452" stroke="${GOLD}" stroke-width="2"/>
-  <text x="80" y="492" font-family="${sans}" font-size="18" font-weight="700" fill="#FFFFFF" fill-opacity="0.75" letter-spacing="1.5">The Counsel  ·  The Manifest  ·  CloudTech Academy</text>
-  <text x="80" y="546" font-family="${sans}" font-size="18" font-weight="700" fill="${GOLD}">Join the introductory Zoom conversation  →</text>
+  <line x1="80" y1="500" x2="150" y2="500" stroke="${GOLD}" stroke-width="2"/>
+  <text x="80" y="536" font-family="${sans}" font-size="17" font-weight="700" fill="#FFFFFF" fill-opacity="0.75" letter-spacing="1.5">The Counsel  ·  The Manifest  ·  CloudTech Academy</text>
+  <text x="80" y="576" font-family="${sans}" font-size="17" font-weight="700" fill="${GOLD}">Join the introductory Zoom conversation  →</text>
 
   <rect x="0" y="0" width="${W}" height="6" fill="${GOLD}"/>
 </svg>`;
