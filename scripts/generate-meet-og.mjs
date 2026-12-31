@@ -11,7 +11,11 @@ const NAVY = "#071B33";
 const GOLD = "#C6A15B";
 const W = 1200;
 const H = 630;
-const PHOTO_W = 408; // the portrait fills the right edge, full height
+const PHOTO_H = 600; // the cut-out portrait stands on the bottom edge
+const PHOTO_W = Math.round((448 / 591) * PHOTO_H);
+const PHOTO_X = W - PHOTO_W - 20;
+const HEAD_X = PHOTO_X + PHOTO_W * 0.5;
+const HEAD_Y = H - PHOTO_H + PHOTO_H * 0.3;
 
 /** The CloudTech mark on its native 682-unit grid (same as generate-brand-assets.mjs). */
 const MARK = `
@@ -33,6 +37,11 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
       <stop offset="0" stop-color="${GOLD}" stop-opacity="0.22"/>
       <stop offset="1" stop-color="${GOLD}" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="${GOLD}" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="${GOLD}" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="${GOLD}" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="${NAVY}" stop-opacity="1"/>
       <stop offset="1" stop-color="${NAVY}" stop-opacity="0"/>
@@ -40,6 +49,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   </defs>
   <rect width="${W}" height="${H}" fill="${NAVY}"/>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
+  <circle cx="${HEAD_X}" cy="${HEAD_Y}" r="300" fill="url(#halo)"/>
 
   <g transform="translate(80 72) scale(0.0704)">${MARK}</g>
   <text x="140" y="98" font-family="${serif}" font-size="27" font-weight="700" fill="#FFFFFF">CloudTech</text>
@@ -59,30 +69,24 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   <rect x="0" y="0" width="${W}" height="6" fill="${GOLD}"/>
 </svg>`;
 
-// The portrait, cropped to the right edge, with a navy fade on its left so it sits in the card.
-const portrait = await sharp(pub("team/john-adeleke.jpg"))
-  .resize(PHOTO_W, H, { fit: "cover", position: "top" })
-  .toBuffer();
-const fade = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${PHOTO_W}" height="${H}">
-    <defs><linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="${NAVY}" stop-opacity="1"/><stop offset="0.35" stop-color="${NAVY}" stop-opacity="0"/></linearGradient></defs>
-    <rect width="${PHOTO_W}" height="${H}" fill="url(#f)"/>
-    <text x="${PHOTO_W - 24}" y="${H - 28}" text-anchor="end" font-family="${serif}" font-size="22" fill="#FFFFFF">John Adeleke</text>
-    <text x="${PHOTO_W - 24}" y="${H - 52}" text-anchor="end" font-family="${sans}" font-size="12" font-weight="700" letter-spacing="3" fill="${GOLD}">FOUNDER</text>
-  </svg>`,
-);
+// The founder cut out of his backdrop (public/team/john-adeleke-cutout.png), standing on the
+// bottom edge in front of a gold halo, with a navy shade over his arms for the name.
+const portrait = await sharp(pub("team/john-adeleke-cutout.png")).resize(PHOTO_W, PHOTO_H).toBuffer();
 const shade = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${PHOTO_W}" height="${H}">
-    <defs><linearGradient id="s" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="${NAVY}" stop-opacity="0"/><stop offset="1" stop-color="${NAVY}" stop-opacity="0.85"/></linearGradient></defs>
-    <rect width="${PHOTO_W}" height="${H}" fill="url(#s)"/>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${PHOTO_W}" height="${PHOTO_H}">
+    <defs><linearGradient id="s" x1="0" x2="0" y1="0" y2="1"><stop offset="0.72" stop-color="${NAVY}" stop-opacity="0"/><stop offset="1" stop-color="${NAVY}" stop-opacity="0.92"/></linearGradient></defs>
+    <rect width="${PHOTO_W}" height="${PHOTO_H}" fill="url(#s)"/>
+    <text x="${PHOTO_W - 12}" y="${PHOTO_H - 28}" text-anchor="end" font-family="${serif}" font-size="22" fill="#FFFFFF">John Adeleke</text>
+    <text x="${PHOTO_W - 12}" y="${PHOTO_H - 52}" text-anchor="end" font-family="${sans}" font-size="12" font-weight="700" letter-spacing="3" fill="${GOLD}">FOUNDER</text>
   </svg>`,
 );
-const photo = await sharp(portrait)
-  .composite([{ input: shade }, { input: fade }])
+const photo = await sharp({ create: { width: PHOTO_W, height: PHOTO_H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  .composite([{ input: portrait }, { input: shade }])
+  .png()
   .toBuffer();
 
 await sharp(Buffer.from(card))
-  .composite([{ input: photo, left: W - PHOTO_W, top: 0 }])
+  .composite([{ input: photo, left: PHOTO_X, top: H - PHOTO_H }])
   .jpeg({ quality: 84, mozjpeg: true })
   .toFile(pub("meet-cloudtech-og.jpg"));
 

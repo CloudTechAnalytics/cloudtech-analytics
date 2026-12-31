@@ -485,7 +485,7 @@ export default function MeetCloudTech() {
   useSeo({
     title: TITLE,
     description: DESCRIPTION,
-    image: "/meet-cloudtech-og.jpg?v=2",
+    image: "/meet-cloudtech-og.jpg?v=3",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -495,7 +495,7 @@ export default function MeetCloudTech() {
         description: DESCRIPTION,
         about: { "@id": `${SITE.url}/#organization` },
         mainEntity: { "@id": `${SITE.url}/about#founder` },
-        primaryImageOfPage: `${SITE.url}/meet-cloudtech-og.jpg?v=2`,
+        primaryImageOfPage: `${SITE.url}/meet-cloudtech-og.jpg?v=3`,
       },
       founderJsonLd(),
       breadcrumbs([["Home", "/"], ["About", "/about"], ["Meet CloudTech", PATH]]),
@@ -560,9 +560,8 @@ export default function MeetCloudTech() {
 
           <Reveal delay={160} className="lg:col-span-5 lg:self-end">
             {/* Cover portrait: the founder cut out of his studio backdrop and set on the contents rule, as on a magazine cover. */}
-            <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[24rem] lg:mr-0 lg:max-w-[29rem]">
-              <div aria-hidden className="absolute inset-x-[4%] bottom-0 top-[6%] rounded-t-full bg-[radial-gradient(circle_at_50%_32%,rgba(198,161,91,0.38),rgba(198,161,91,0.1)_45%,transparent_70%)]" />
-              <div aria-hidden className="absolute left-1/2 top-[2%] aspect-square w-[78%] -translate-x-1/2 rounded-full border border-gold/45" />
+            <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[24rem] lg:-ml-[14%] lg:mr-0 lg:w-[114%] lg:max-w-[34rem]">
+              <div aria-hidden className="absolute left-1/2 top-[2%] aspect-square w-[115%] -translate-x-1/2 rounded-full bg-gold/35 blur-[80px]" />
               <picture>
                 <source srcSet="/team/john-adeleke-cutout.webp" type="image/webp" />
                 <img
