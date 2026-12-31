@@ -57,6 +57,16 @@ The form has no backend. It validates the fields, then opens either a WhatsApp c
 the message pre-filled; the page says clearly that nothing is sent until the visitor sends it. Links like
 `/contact?topic=Data%20Science%20course` pre-select the topic (used by the course pages).
 
+## Meet CloudTech page
+
+`/meet-cloudtech` (`src/pages/MeetCloudTech.tsx`) is a founder-led introduction for sharing in communities and with partners.
+Its Zoom interest form is the one form that saves to a backend: it calls `submit_introduction_request` in the CloudTech
+Academy's Supabase project (migration `0038_introduction_requests.sql` in the cloudtech-academy repo), using the public anon
+key in `src/lib/site.ts` (override with `VITE_FORMS_SUPABASE_URL` / `VITE_FORMS_SUPABASE_ANON_KEY`). Requests appear in the
+Academy at Admin → Zoom interest. Links with `?utm_source=...` record where a request came from. If saving fails, the form
+offers WhatsApp or email with the details filled in. The link preview image is `public/meet-cloudtech-og.jpg`; regenerate it
+with `npm run brand:meet-og`.
+
 ## Brand
 
 CloudTech shares its visual system with The Counsel and The Manifest:

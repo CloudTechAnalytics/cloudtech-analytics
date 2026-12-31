@@ -31,6 +31,11 @@
   --color-brass-button-hover: #765923;
   --color-on-brass: #ffffff;
   --color-danger: #9b2c1f;
+  /* Meet CloudTech feature page: navy and gold, the same in both themes. */
+  --color-navy: #071b33;
+  --color-navy-2: #0c2747;
+  --color-gold: #c6a15b;
+  --color-gold-soft: #e7d6b0;
   /* Logo's five secondary tiles. */
   --color-logo-rest: #e4daca;
 

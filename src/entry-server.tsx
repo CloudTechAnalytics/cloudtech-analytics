@@ -16,6 +16,7 @@ export const ROUTES = [
   ...COURSES.map((c) => `/training/${c.slug}`),
   "/partner",
   "/about",
+  "/meet-cloudtech",
   "/insights",
   "/contact",
 ];

@@ -9,6 +9,7 @@ const Training = lazy(() => import("@/pages/Training"));
 const Course = lazy(() => import("@/pages/Course"));
 const Partner = lazy(() => import("@/pages/Partner"));
 const About = lazy(() => import("@/pages/About"));
+const MeetCloudTech = lazy(() => import("@/pages/MeetCloudTech"));
 const Insights = lazy(() => import("@/pages/Insights"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -26,6 +27,7 @@ export function AppRoutes() {
           <Route path="training/:slug" element={<Course />} />
           <Route path="partner" element={<Partner />} />
           <Route path="about" element={<About />} />
+          <Route path="meet-cloudtech" element={<MeetCloudTech />} />
           <Route path="insights" element={<Insights />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

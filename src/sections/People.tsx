@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { FOUNDER, TEAM, type Person } from "@/lib/team";
 import { TRAINING_STATS } from "@/lib/training";
+import { Link } from "react-router";
 import { mailto } from "@/lib/site";
 
 export function FounderSection() {
@@ -63,6 +64,12 @@ export function FounderSection() {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-[0.9375rem] text-muted">
+              New to CloudTech?{" "}
+              <Link to="/meet-cloudtech" className="font-semibold text-ink underline decoration-brass/50 underline-offset-4 hover:decoration-brass">
+                Meet the founder and the companies
+              </Link>
+            </p>
           </Reveal>
         </div>
       </div>

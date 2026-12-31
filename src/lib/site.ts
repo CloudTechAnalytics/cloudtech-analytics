@@ -22,6 +22,15 @@ export const SITE = {
   academyUrl: ((import.meta.env.VITE_ACADEMY_URL as string | undefined) || "https://academy.cloudtechanalytics.com").replace(/\/$/, ""),
   /** CloudTech Collection: official branded merchandise (a separate site). */
   collectionUrl: ((import.meta.env.VITE_COLLECTION_URL as string | undefined) || "https://collection.cloudtechanalytics.com").replace(/\/$/, ""),
+  /**
+   * Where the Meet CloudTech Zoom interest form is saved: the CloudTech Academy's Supabase project, which this site
+   * shares as its backend. The key is Supabase's public "anon" key (safe in the browser); the database only lets it
+   * call submit_introduction_request, and only Academy admins can read the requests.
+   */
+  formsBackend: {
+    url: ((import.meta.env.VITE_FORMS_SUPABASE_URL as string | undefined) || "https://dwrulmgzgkfzrtayomvy.supabase.co").replace(/\/$/, ""),
+    anonKey: (import.meta.env.VITE_FORMS_SUPABASE_ANON_KEY as string | undefined) || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3cnVsbWd6Z2tmenJ0YXlvbXZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NjA2NzcsImV4cCI6MjEwNjMzNjY3N30.1sQWy0hJqQl-qzAewhtjKvJjvtJeTPhuhV6qJDLtS1g",
+  },
 } as const;
 
 export const mailto = (subject?: string, body?: string) => {
