@@ -519,8 +519,8 @@ export default function MeetCloudTech() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,var(--color-navy)_25%,rgba(7,27,51,0.75)_60%,rgba(7,27,51,0.9)_100%)]" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(198,161,91,0.22),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(12,39,71,0.9),transparent_60%)]" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gold" />
-        <div className="container-page relative grid gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-28 lg:pt-24">
-          <div className="lg:col-span-7">
+        <div className="container-page relative grid gap-4 pt-14 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-24">
+          <div className="pb-6 sm:pb-10 lg:col-span-7 lg:pb-28">
             <Reveal>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] font-semibold uppercase tracking-[0.24em] text-gold">
                 <span>Meet CloudTech</span>
@@ -558,21 +558,24 @@ export default function MeetCloudTech() {
             </Reveal>
           </div>
 
-          <Reveal delay={160} className="lg:col-span-5">
-            <figure className="relative mx-auto max-w-[17rem] sm:max-w-[22rem] lg:ml-auto lg:mr-0">
-              <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border border-gold/60" />
+          <Reveal delay={160} className="lg:col-span-5 lg:self-end">
+            {/* Cover portrait: the founder cut out of his studio backdrop and set on the contents rule, as on a magazine cover. */}
+            <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[24rem] lg:mr-0 lg:max-w-[29rem]">
+              <div aria-hidden className="absolute inset-x-[4%] bottom-0 top-[6%] rounded-t-full bg-[radial-gradient(circle_at_50%_32%,rgba(198,161,91,0.38),rgba(198,161,91,0.1)_45%,transparent_70%)]" />
+              <div aria-hidden className="absolute left-1/2 top-[2%] aspect-square w-[78%] -translate-x-1/2 rounded-full border border-gold/45" />
               <picture>
-                <source srcSet={FOUNDER.photoWebp} type="image/webp" />
+                <source srcSet="/team/john-adeleke-cutout.webp" type="image/webp" />
                 <img
-                  src={FOUNDER.photo}
+                  src="/team/john-adeleke-cutout.png"
                   alt={`Portrait of ${FOUNDER.name}, founder of CloudTech Analytics`}
-                  width={394}
-                  height={608}
+                  width={448}
+                  height={591}
                   fetchPriority="high"
-                  className="relative aspect-394/608 w-full rounded-2xl object-cover shadow-[0_50px_80px_-40px_rgba(0,0,0,0.8)]"
+                  className="relative block aspect-448/591 w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
                 />
               </picture>
-              <figcaption className="relative mt-7 border-l-2 border-gold pl-4 text-[0.8125rem] italic text-white/60">
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-navy via-navy/70 to-transparent" />
+              <figcaption className="absolute bottom-4 left-0 max-w-[13rem] border-l-2 border-gold pl-3 text-[0.75rem] italic leading-snug text-white/75 sm:bottom-5">
                 Pictured: {FOUNDER.name}, founder of CloudTech Analytics.
               </figcaption>
             </figure>
