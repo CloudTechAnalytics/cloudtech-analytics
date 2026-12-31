@@ -8,7 +8,9 @@ import { FOUNDER } from "@/lib/team";
 import { PRINCIPLES, PRODUCTS, SERVICES, VALUES } from "@/lib/content";
 import { AFRICAN_COUNTRIES, INTEREST_OPTIONS, SubmitError, submitIntroduction } from "@/lib/introductions";
 import { Reveal } from "@/components/Reveal";
-import { CounselPreview, ManifestPreview } from "@/components/ProductPreview";
+import { ManifestPreview } from "@/components/ProductPreview";
+import { Chapter, ExternalLink, Headline } from "@/sections/meet/parts";
+import { CounselChapter, PRESELECT_INTEREST_EVENT } from "@/sections/meet/CounselChapter";
 
 const PATH = "/meet-cloudtech";
 const PAGE_URL = `${SITE.url}${PATH}`;
@@ -17,7 +19,6 @@ const DESCRIPTION =
   "Meet founder John Adeleke and CloudTech Analytics: The Counsel, The Manifest and CloudTech Academy. Join an introductory Zoom conversation about working together.";
 const SHARE_TEXT = "Meet CloudTech: founder John Adeleke on CloudTech Analytics, The Counsel, The Manifest and CloudTech Academy.";
 
-const COUNSEL = PRODUCTS.find((p) => p.slug === "counsel")!;
 const MANIFEST = PRODUCTS.find((p) => p.slug === "manifest")!;
 
 const CHAPTERS = [
@@ -54,52 +55,6 @@ const COLLABORATORS = [
   },
 ];
 
-/* ------------------------------------------------------------------ layout pieces */
-
-function Chapter({ n, id, label, tone = "light", children, className = "" }: { n: number; id: string; label: string; tone?: "light" | "tint" | "navy"; children: ReactNode; className?: string }) {
-  const bg = tone === "navy" ? "bg-navy text-white" : tone === "tint" ? "bg-ivory" : "bg-white dark:bg-paper";
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${bg} py-20 sm:py-28 ${className}`}>
-      <div className="container-page">
-        <Reveal>
-          <p className={`flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${tone === "navy" ? "text-gold" : "text-brass-dark"}`}>
-            <span className="font-serif text-[1.05rem] tracking-normal">{String(n).padStart(2, "0")}</span>
-            <span aria-hidden className={`h-px w-10 ${tone === "navy" ? "bg-gold/60" : "bg-gold"}`} />
-            {label}
-          </p>
-        </Reveal>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function Headline({ id, children, light }: { id: string; children: ReactNode; light?: boolean }) {
-  return (
-    <Reveal>
-      <h2 id={`${id}-title`} className={`mt-6 max-w-4xl font-serif text-[2.4rem] leading-[1.05] tracking-[-0.02em] sm:text-[3.4rem] lg:text-[4rem] ${light ? "text-white" : ""}`}>
-        {children}
-      </h2>
-    </Reveal>
-  );
-}
-
-function ExternalLink({ href, children, light }: { href: string; children: ReactNode; light?: boolean }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group inline-flex min-h-12 items-center gap-2 rounded-lg px-6 py-3 text-[0.9375rem] font-semibold transition-colors ${
-        light ? "bg-gold text-navy hover:bg-gold-soft" : "bg-navy text-white hover:bg-navy-2"
-      }`}
-    >
-      {children}
-      <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform group-hover:-translate-y-px group-hover:translate-x-0.5" />
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
-  );
-}
 
 function ProductFeature({
   n,
@@ -298,6 +253,17 @@ function InterestForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [failure, setFailure] = useState<string | null>(null);
+
+  useEffect(() => {
+    const tick = (e: Event) => {
+      const option = (e as CustomEvent<string>).detail;
+      if (!(INTEREST_OPTIONS as readonly string[]).includes(option)) return;
+      setInterests((xs) => (xs.includes(option) ? xs : [...xs, option]));
+      setErrors((er) => ({ ...er, interests: undefined }));
+    };
+    window.addEventListener(PRESELECT_INTEREST_EVENT, tick);
+    return () => window.removeEventListener(PRESELECT_INTEREST_EVENT, tick);
+  }, []);
 
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
     setF((x) => ({ ...x, [k]: e.target.value }));
@@ -695,7 +661,7 @@ export default function MeetCloudTech() {
       </Chapter>
 
       {/* ---------- 03 The Counsel, 04 The Manifest ---------- */}
-      <ProductFeature n={3} id="the-counsel" product={COUNSEL} preview={<CounselPreview />} />
+      <CounselChapter />
       <ProductFeature n={4} id="the-manifest" product={MANIFEST} preview={<ManifestPreview />} flip />
 
       {/* ---------- 05 Academy ---------- */}
